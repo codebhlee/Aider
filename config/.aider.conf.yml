@@ -1,0 +1,39 @@
+# Aider Configuration File (.aider.conf.yml)
+
+# 1. 메인 모델 설정 (Main Model Configuration)
+model: ollama/qwen2.5-coder:14b-instruct
+
+# 2. 컨벤션 파일 자동 로드 (Auto-load Convention File)
+read:
+  - CONVENTIONS.md
+
+# 3. 테스트 및 빌드 자동화 설정 (Test & Build Automation Settings)
+# 코드가 수정되면 백그라운드에서 프로젝트 단위로 깔끔하게 빌드를 검증합니다.
+# (Verifies the build cleanly at the project level in the background whenever code changes.)
+test-cmd: dotnet build --no-restore -v q
+auto-test: true
+
+# 4. 린트 자동화 설정 (Lint Automation Settings)
+# 에이더가 코드 수정 후 자동으로 린터(Linter)를 구동하도록 설정합니다.
+# (Configures Aider to automatically run the linter after editing code.)
+auto-lint: true
+
+# 5. 로컬 모델 컨텍스트 최적화 (Local LLM Context Optimization)
+# 레포지토리 맵의 토큰 한도를 제한하여 로컬 14b 모델의 속도 저하 및 컨텍스트 초과를 방지합니다.
+# (Limits repository map tokens to prevent local 14b model from slowing down or blowing context limits.)
+map-tokens: 2048
+
+# 6. 실시간 스트리밍 활성화 (Enable LLM Output Streaming)
+# 로컬 LLM의 답변을 기다리지 않고 실시간으로 터미널에 한 글자씩 출력합니다.
+# (Streams the LLM response in real-time instead of waiting for the full response.)
+stream: true
+
+# 7. 변경 사항 확인 최적화 (Diff & Verification Settings)
+# 코드가 최종 반영되기 전에 변경된 Diff를 터미널에 항상 명확하게 보여줍니다.
+# (Always displays code diffs clearly before finalized.)
+show-diffs: true
+
+# 8. Git 커밋 메시지 접두어 설정 (Git Commit Message Prefix Setting)
+# 에이더가 자동으로 생성하는 커밋 메시지 맨 앞에 고정 접두어를 붙입니다.
+# (Adds a fixed prefix to Aider's auto-generated commit messages.)
+commit-prompt: "feat(ai): "
